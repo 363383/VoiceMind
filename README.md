@@ -1,5 +1,8 @@
 # VoiceMind
 
+[![CI](https://github.com/363383/VoiceMind/actions/workflows/ci.yml/badge.svg)](https://github.com/363383/VoiceMind/actions/workflows/ci.yml)
+[![Publish Container Image](https://github.com/363383/VoiceMind/actions/workflows/publish-image.yml/badge.svg)](https://github.com/363383/VoiceMind/actions/workflows/publish-image.yml)
+
 VoiceMind 是一个个人知识管理系统，也是按阶段学习 Java 后端开发的实践项目。
 
 当前仓库完成了第一阶段的环境初始化，不包含业务接口、语音或 AI 功能。
@@ -33,6 +36,8 @@ VoiceMind 是一个个人知识管理系统，也是按阶段学习 Java 后端�
 安装并启动 Docker Desktop。本项目不要求宿主机器安装 JDK 或 Maven。
 
 本机安装过程、失败修正、下载来源和文件校验记录在 [开发环境初始化记录](docs/setup/001-environment.md)，安装包清单在 [下载产物清单](docs/setup/downloads.md)。
+
+GitHub Actions 的 CI、镜像发布流程和部署边界见 [GitHub Actions 持续集成与镜像发布](docs/ci-cd/github-actions.md)。
 
 确认 Docker 可用：
 
@@ -135,6 +140,18 @@ docker compose down --volumes
 | `POSTGRES_PASSWORD` | `voicemind_local_dev` | 本地开发密码 |
 | `POSTGRES_PORT` | `5432` | 映射到宿主机的数据库端口 |
 | `APP_PORT` | `8080` | 映射到宿主机的应用端口 |
+
+## CI/CD
+
+推送到 `main` 或创建 Pull Request 时，GitHub Actions 会使用 Java 21 和 PostgreSQL 17 执行完整测试。
+
+`main` 的 CI 成功后，会构建根目录 `Dockerfile` 并将生产镜像推送到：
+
+```text
+ghcr.io/363383/voicemind
+```
+
+当前 CD 发布可部署镜像；自动部署到服务器需要后续提供 VPS 和凭据后再配置。
 
 ## 环境验证清单
 

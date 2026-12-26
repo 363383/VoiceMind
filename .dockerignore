@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.migration-backup
+.tools
+.downloads
+.logs
+.env
+**/target
+*.log
+.DS_Store
