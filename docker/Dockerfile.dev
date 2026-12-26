@@ -1,0 +1,25 @@
+FROM maven:3.9-eclipse-temurin-21-jammy
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash \
+        ca-certificates \
+        curl \
+        git \
+        less \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG USERNAME=vscode
+ARG USER_UID=1000
+ARG USER_GID=1000
+
+ENV MAVEN_CONFIG=/home/vscode/.m2 \
+    MAVEN_USER_HOME=/home/vscode/.m2
+
+RUN groupadd --gid ${USER_GID} ${USERNAME} \
+    && useradd --uid ${USER_UID} --gid ${USER_GID} --create-home --shell /bin/bash ${USERNAME} \
+    && mkdir -p /workspaces/VoiceMind /home/vscode/.m2 \
+    && chown -R ${USERNAME}:${USERNAME} /workspaces/VoiceMind /home/vscode/.m2
+
+USER ${USERNAME}
+

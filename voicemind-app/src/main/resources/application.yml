@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: voicemind
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/voicemind}
+    username: ${SPRING_DATASOURCE_USERNAME:voicemind}
+    password: ${SPRING_DATASOURCE_PASSWORD:voicemind_local_dev}
+    hikari:
+      connection-timeout: 3000
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+

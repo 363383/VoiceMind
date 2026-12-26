@@ -1,0 +1,15 @@
+.env
+.downloads/*
+!.downloads/README.md
+.logs/
+.migration-backup/
+.tools/
+.idea/
+.vscode/
+*.iml
+*.log
+target/
+**/target/
+.DS_Store
+
+
