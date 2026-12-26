@@ -117,3 +117,47 @@ SPRING_DATASOURCE_PASSWORD
 - 使用 `voicemind:ci-local` 启动临时生产容器，端口映射为 `18080:8080`。
 - 临时生产容器通过 `host.docker.internal:5432` 连接本机 PostgreSQL，健康接口返回应用与 PostgreSQL 均为 `UP`。
 - 验证后停止并自动移除了临时容器，没有影响 `voicemind` Compose 环境。
+
+## 2026-12-26 首次云端运行
+
+首次推送提交：
+
+```text
+38c94990c9890f1cb37c82e06db7b9164831e000
+```
+
+### CI
+
+- Run ID：`51871343397`
+- Job ID：`160369032539`
+- 触发事件：`push`
+- 分支：`main`
+- 最终状态：`completed / success`
+- `Compile and run tests`：成功
+- 运行页面：<https://github.com/363383/VoiceMind/actions/runs/51871343397>
+
+### 镜像发布
+
+- Run ID：`51871437135`
+- Job ID：`160369340204`
+- 触发事件：`workflow_run`
+- 分支：`main`
+- 最终状态：`completed / success`
+- `Build and push image`：成功
+- 运行页面：<https://github.com/363383/VoiceMind/actions/runs/51871437135>
+
+### GHCR 验收
+
+匿名读取以下 manifest 成功：
+
+```bash
+docker manifest inspect ghcr.io/363383/voicemind:main
+```
+
+返回 OCI image index，其中 `linux/amd64` 镜像的 manifest digest 为：
+
+```text
+sha256:579bdff91aef9b6f7ad626c289ba158fe502ef7a110f6be7b8d97467406fa891
+```
+
+当前 GHCR 发布目标为 `linux/amd64`。本地 Apple Silicon 上的生产镜像构建验证为 arm64；后续如果需要在 ARM64 Linux 服务器直接部署，再在发布 workflow 中增加 `linux/arm64` 平台和 QEMU 构建步骤。
